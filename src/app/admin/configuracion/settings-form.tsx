@@ -1,14 +1,20 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Image from "next/image";
+import { CldUploadWidget, type CloudinaryUploadWidgetResults } from "next-cloudinary";
+import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { updateBusinessSettings } from "@/lib/actions/business";
 import type { BusinessSettings } from "@prisma/client";
+
+const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
 
 export function SettingsForm({ initial }: { initial: BusinessSettings }) {
   const [pending, startTransition] = useTransition();
@@ -18,6 +24,8 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
     phone: initial.phone ?? "",
     email: initial.email ?? "",
     address: initial.address ?? "",
+    logoUrl: initial.logoUrl ?? "",
+    showNameInInvoice: initial.showNameInInvoice,
     instagram: initial.instagram ?? "",
     facebook: initial.facebook ?? "",
     whatsapp: initial.whatsapp ?? "",
@@ -35,8 +43,15 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
     });
   }
 
-  function field<K extends keyof typeof form>(key: K, value: string) {
+  function field<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {
     setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  function handleLogoUpload(results: CloudinaryUploadWidgetResults) {
+    const info = results.info;
+    if (typeof info === "string" || !info) return;
+    field("logoUrl", info.secure_url);
+    toast.success("Logo cargado — recuerda guardar los cambios");
   }
 
   return (
@@ -62,6 +77,88 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
               value={form.rnc}
               onChange={(e) => field("rnc", e.target.value)}
               placeholder="Opcional"
+            />
+          </div>
+
+          <div className="space-y-2 sm:col-span-2">
+            <Label>Logo</Label>
+            <p className="text-xs text-muted-foreground">
+              Aparece en el header de la tienda, sidebar del admin y en las facturas. Si no hay logo, se muestra el nombre del negocio.
+            </p>
+            <div className="flex items-start gap-4">
+              <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-muted/30">
+                {form.logoUrl ? (
+                  <Image
+                    src={form.logoUrl}
+                    alt="Logo"
+                    width={112}
+                    height={112}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <ImagePlus className="h-8 w-8 text-muted-foreground" />
+                )}
+              </div>
+              <div className="flex flex-col gap-2">
+                {uploadPreset ? (
+                  <CldUploadWidget
+                    uploadPreset={uploadPreset}
+                    options={{
+                      multiple: false,
+                      maxFiles: 1,
+                      sources: ["local"],
+                      cropping: false,
+                    }}
+                    onSuccess={handleLogoUpload}
+                  >
+                    {({ open }) => (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => open()}
+                      >
+                        <ImagePlus className="h-4 w-4" />
+                        {form.logoUrl ? "Cambiar logo" : "Subir logo"}
+                      </Button>
+                    )}
+                  </CldUploadWidget>
+                ) : (
+                  <p className="text-sm text-destructive">
+                    Falta configurar Cloudinary
+                  </p>
+                )}
+                {form.logoUrl && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => field("logoUrl", "")}
+                  >
+                    <X className="h-4 w-4" />
+                    Quitar logo
+                  </Button>
+                )}
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Recomendado: PNG o SVG con fondo transparente, mínimo 300×300 px.
+            </p>
+          </div>
+
+          <div className="flex items-start justify-between gap-4 rounded-md border p-3 sm:col-span-2">
+            <div className="space-y-0.5">
+              <Label htmlFor="showName" className="cursor-pointer">
+                Mostrar el nombre del negocio en la factura
+              </Label>
+              <p className="text-xs text-muted-foreground">
+                Si tu logo ya incluye el nombre, desactívalo para no duplicarlo.
+              </p>
+            </div>
+            <Switch
+              id="showName"
+              checked={form.showNameInInvoice}
+              onCheckedChange={(v) => field("showNameInInvoice", v)}
             />
           </div>
         </CardContent>

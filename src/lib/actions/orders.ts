@@ -24,7 +24,8 @@ async function createOrderInternal(
   input: { customer: CheckoutInput["customer"]; items: CheckoutInput["items"] },
   channel: SaleChannel,
   status: OrderStatus,
-  notes?: string | null
+  notes?: string | null,
+  shippingMethod?: string | null
 ): Promise<CreateResult> {
   // Resolver variantes y validar stock dentro de una transacción
   return db.$transaction<CreateResult>(async (tx) => {
@@ -102,6 +103,7 @@ async function createOrderInternal(
         subtotal,
         total: subtotal,
         notes: notes || null,
+        shippingMethod: shippingMethod || null,
         customerId: customer.id,
         confirmedAt: status === "CONFIRMED" ? new Date() : null,
         items: { create: orderItems },
@@ -148,7 +150,8 @@ export async function createManualSale(input: ManualSaleInput) {
     { customer: data.customer, items: data.items },
     data.channel,
     "CONFIRMED",
-    data.notes
+    data.notes,
+    data.shippingMethod
   );
 
   if (result.ok) {

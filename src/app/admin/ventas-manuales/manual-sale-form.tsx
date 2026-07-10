@@ -59,7 +59,7 @@ type CartLine = {
   imageUrl: string | null;
 };
 
-const CHANNELS = ["INSTAGRAM", "FACEBOOK", "WHATSAPP", "OTHER"] as const;
+const CHANNELS = ["INSTAGRAM", "FACEBOOK", "TIKTOK", "WHATSAPP", "OTHER"] as const;
 
 export function ManualSaleForm({ products }: { products: Product[] }) {
   const router = useRouter();
@@ -72,6 +72,7 @@ export function ManualSaleForm({ products }: { products: Product[] }) {
   const [city, setCity] = useState("");
   const [customerNotes, setCustomerNotes] = useState("");
   const [orderNotes, setOrderNotes] = useState("");
+  const [shippingMethod, setShippingMethod] = useState("");
   const [channel, setChannel] = useState<(typeof CHANNELS)[number]>("INSTAGRAM");
 
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -133,6 +134,7 @@ export function ManualSaleForm({ products }: { products: Product[] }) {
           quantity: l.quantity,
         })),
         channel,
+        shippingMethod: shippingMethod || undefined,
         notes: orderNotes || undefined,
       });
 
@@ -291,15 +293,31 @@ export function ManualSaleForm({ products }: { products: Product[] }) {
 
         <Card>
           <CardHeader>
-            <CardTitle>Notas del pedido (opcional)</CardTitle>
+            <CardTitle>Entrega y notas (opcional)</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Textarea
-              value={orderNotes}
-              onChange={(e) => setOrderNotes(e.target.value)}
-              rows={3}
-              placeholder="Forma de pago, instrucciones de entrega, etc."
-            />
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="shippingMethod">Método de entrega</Label>
+              <Input
+                id="shippingMethod"
+                value={shippingMethod}
+                onChange={(e) => setShippingMethod(e.target.value)}
+                placeholder="Ej. Caribe Tours, Vimenpaq, Entrega personal…"
+              />
+              <p className="text-xs text-muted-foreground">
+                Aparecerá en la factura como método de entrega.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="orderNotes">Notas del pedido</Label>
+              <Textarea
+                id="orderNotes"
+                value={orderNotes}
+                onChange={(e) => setOrderNotes(e.target.value)}
+                rows={3}
+                placeholder="Forma de pago, observaciones, etc."
+              />
+            </div>
           </CardContent>
         </Card>
       </div>

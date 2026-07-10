@@ -61,6 +61,7 @@ export async function getSalesByChannel(range: DateRange) {
     "WEB",
     "INSTAGRAM",
     "FACEBOOK",
+    "TIKTOK",
     "WHATSAPP",
     "OTHER",
   ].map((ch) => ({

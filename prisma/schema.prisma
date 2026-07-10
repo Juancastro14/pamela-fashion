@@ -131,6 +131,7 @@ enum SaleChannel {
   WEB
   INSTAGRAM
   FACEBOOK
+  TIKTOK
   WHATSAPP
   OTHER
 }
@@ -143,6 +144,7 @@ model Order {
   subtotal        Decimal      @db.Decimal(10, 2)
   total           Decimal      @db.Decimal(10, 2)
   notes           String?
+  shippingMethod  String?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt
   confirmedAt     DateTime?
@@ -199,15 +201,16 @@ model Invoice {
 // =============================================================
 
 model BusinessSettings {
-  id          String   @id @default("singleton")
-  name        String   @default("Pamela Fashion")
-  rnc         String?
-  phone       String?
-  email       String?
-  address     String?
-  logoUrl     String?
-  instagram   String?
-  facebook    String?
-  whatsapp    String?
-  updatedAt   DateTime @updatedAt
+  id                 String   @id @default("singleton")
+  name               String   @default("Pamela Fashion")
+  rnc                String?
+  phone              String?
+  email              String?
+  address            String?
+  logoUrl            String?
+  showNameInInvoice  Boolean  @default(true)
+  instagram          String?
+  facebook           String?
+  whatsapp           String?
+  updatedAt          DateTime @updatedAt
 }

@@ -21,6 +21,7 @@ export const SALE_CHANNEL_LABELS = {
   WEB: "Web",
   INSTAGRAM: "Instagram",
   FACEBOOK: "Facebook",
+  TIKTOK: "TikTok",
   WHATSAPP: "WhatsApp",
   OTHER: "Otro",
 } as const;

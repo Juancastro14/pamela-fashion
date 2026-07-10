@@ -15,7 +15,7 @@ import { ORDER_STATUS_LABELS, SALE_CHANNEL_LABELS } from "@/lib/constants";
 import type { OrderStatus, SaleChannel } from "@prisma/client";
 
 const STATUSES: OrderStatus[] = ["PENDING", "CONFIRMED", "DELIVERED", "CANCELLED"];
-const CHANNELS: SaleChannel[] = ["WEB", "INSTAGRAM", "FACEBOOK", "WHATSAPP", "OTHER"];
+const CHANNELS: SaleChannel[] = ["WEB", "INSTAGRAM", "FACEBOOK", "TIKTOK", "WHATSAPP", "OTHER"];
 
 type Current = {
   estado: OrderStatus | null;

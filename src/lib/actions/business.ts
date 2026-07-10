@@ -22,6 +22,8 @@ export async function updateBusinessSettings(input: BusinessSettingsInput) {
       phone: data.phone || null,
       email: data.email || null,
       address: data.address || null,
+      logoUrl: data.logoUrl || null,
+      showNameInInvoice: data.showNameInInvoice,
       instagram: data.instagram || null,
       facebook: data.facebook || null,
       whatsapp: data.whatsapp || null,
@@ -33,6 +35,8 @@ export async function updateBusinessSettings(input: BusinessSettingsInput) {
       phone: data.phone || null,
       email: data.email || null,
       address: data.address || null,
+      logoUrl: data.logoUrl || null,
+      showNameInInvoice: data.showNameInInvoice,
       instagram: data.instagram || null,
       facebook: data.facebook || null,
       whatsapp: data.whatsapp || null,
@@ -40,5 +44,6 @@ export async function updateBusinessSettings(input: BusinessSettingsInput) {
   });
 
   revalidatePath("/admin/configuracion");
+  revalidatePath("/", "layout");
   return { ok: true as const };
 }

@@ -23,6 +23,8 @@ import {
 } from "@/lib/constants";
 import { formatCurrency, formatDateTime, formatOrderNumber } from "@/lib/format";
 import { OrdersFilters } from "./orders-filters";
+import { BulkDownloadInvoicesButton } from "./bulk-download-button";
+import { db } from "@/lib/db";
 
 export const metadata = { title: "Órdenes" };
 
@@ -38,18 +40,22 @@ export default async function OrdenesPage({
   }>;
 }) {
   const sp = await searchParams;
-  const [orders, counts] = await Promise.all([
+  const [orders, counts, invoiceCount] = await Promise.all([
     getOrders({ status: sp.estado, channel: sp.canal, search: sp.q }),
     getOrderStatusCounts(),
+    db.invoice.count(),
   ]);
 
   return (
     <div className="p-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">Órdenes</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Gestiona los pedidos de tu tienda.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight">Órdenes</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Gestiona los pedidos de tu tienda.
+          </p>
+        </div>
+        <BulkDownloadInvoicesButton count={invoiceCount} />
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

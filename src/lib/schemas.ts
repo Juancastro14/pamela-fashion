@@ -81,7 +81,8 @@ export type CheckoutInput = z.infer<typeof checkoutSchema>;
 export const manualSaleSchema = z.object({
   customer: customerSchema,
   items: z.array(checkoutItemSchema).min(1, "Agrega al menos un producto"),
-  channel: z.enum(["INSTAGRAM", "FACEBOOK", "WHATSAPP", "OTHER"]),
+  channel: z.enum(["INSTAGRAM", "FACEBOOK", "TIKTOK", "WHATSAPP", "OTHER"]),
+  shippingMethod: z.string().optional().or(z.literal("")),
   notes: z.string().optional().or(z.literal("")),
 });
 export type ManualSaleInput = z.infer<typeof manualSaleSchema>;
@@ -96,6 +97,8 @@ export const businessSettingsSchema = z.object({
   phone: z.string().optional().or(z.literal("")),
   email: z.string().email("Email inválido").optional().or(z.literal("")),
   address: z.string().optional().or(z.literal("")),
+  logoUrl: z.string().url().optional().or(z.literal("")).or(z.null()),
+  showNameInInvoice: z.boolean().default(true),
   instagram: z.string().optional().or(z.literal("")),
   facebook: z.string().optional().or(z.literal("")),
   whatsapp: z.string().optional().or(z.literal("")),

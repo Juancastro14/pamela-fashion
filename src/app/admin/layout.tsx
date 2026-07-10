@@ -13,6 +13,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
+import { BrandLogo } from "@/components/brand-logo";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -39,10 +40,10 @@ export default async function AdminLayout({
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-64 flex-col border-r bg-sidebar text-sidebar-foreground md:flex">
         <div className="border-b px-6 py-5">
-          <Link href="/admin" className="font-serif text-lg font-semibold">
-            Pamela Fashion
+          <Link href="/admin" className="flex items-center">
+            <BrandLogo size="sm" />
           </Link>
-          <p className="mt-0.5 text-xs text-muted-foreground">Backoffice</p>
+          <p className="mt-1 text-xs text-muted-foreground">Backoffice</p>
         </div>
         <nav className="flex-1 space-y-0.5 px-3 py-4">
           {nav.map((item) => {
@@ -88,8 +89,8 @@ export default async function AdminLayout({
               items={nav.map(({ href, label }) => ({ href, label }))}
               user={{ name: session.user.name, email: session.user.email }}
             />
-            <Link href="/admin" className="font-serif text-base font-semibold">
-              Pamela Fashion
+            <Link href="/admin" className="flex items-center">
+              <BrandLogo size="sm" />
             </Link>
           </div>
           <form

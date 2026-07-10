@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CartProvider } from "@/lib/cart/cart-context";
 import { CartButton } from "@/components/shop/cart-button";
 import { MobileNav } from "@/components/shop/mobile-nav";
+import { BrandLogo } from "@/components/brand-logo";
 import { getCategories } from "@/lib/queries/categories";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
@@ -14,8 +15,8 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4">
             <div className="flex items-center gap-2">
               <MobileNav categories={categories} />
-              <Link href="/" className="font-serif text-xl font-semibold">
-                Pamela Fashion
+              <Link href="/" className="flex items-center">
+                <BrandLogo size="md" />
               </Link>
             </div>
             <nav className="hidden gap-6 text-sm md:flex">

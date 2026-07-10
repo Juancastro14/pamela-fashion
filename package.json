@@ -11,7 +11,15 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "import:excel": "tsx scripts/import-excel.ts",
+    "import:excel:dry": "tsx scripts/import-excel.ts --dry-run",
+    "cleanup:notes": "tsx scripts/cleanup-imported-notes.ts",
+    "cleanup:notes:dry": "tsx scripts/cleanup-imported-notes.ts --dry-run",
+    "import:unificadas": "tsx scripts/import-ventas-unificadas.ts",
+    "import:unificadas:dry": "tsx scripts/import-ventas-unificadas.ts --dry-run",
+    "import:unificadas:reset:dry": "tsx scripts/import-ventas-unificadas.ts --reset --dry-run",
+    "import:unificadas:reset": "tsx scripts/import-ventas-unificadas.ts --reset"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -36,6 +44,7 @@
     "cloudinary": "^2.10.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
+    "jszip": "^3.10.1",
     "lucide-react": "^1.21.0",
     "next": "16.2.9",
     "next-auth": "^5.0.0-beta.31",
@@ -60,6 +69,7 @@
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
     "tsx": "^4.22.4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "xlsx": "^0.18.5"
   }
 }
